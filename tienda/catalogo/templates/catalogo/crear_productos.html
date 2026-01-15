@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear producto</title>
+</head>
+<body>
+
+<h1>Crear Producto</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <h3>Detalles del producto</h3>
+
+    <input type="text" name="clave[]" placeholder="Clave (ej: Color)">
+    <input type="text" name="valor[]" placeholder="Valor (ej: Rojo)">
+
+    <br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<a href="{% url 'lista_productos' %}">⬅ Volver</a>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+<body>
+
+<h1>Listado de Productos</h1>
+
+<form method="get">
+    <input type="text" name="buscar" placeholder="Buscar producto" value="{{ buscar }}">
+
+    <select name="categoria">
+        <option value="">Todas las categorías</option>
+        {% for cat in categorias %}
+            <option value="{{ cat.id }}"
+                {% if cat.id|stringformat:"s" == categoria_id %}selected{% endif %}>
+                {{ cat.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filtrar</button>
+</form>
+
+<br>
+
+<a href="{% url 'crear_productos' %}"> Crear producto</a>
+<a href="{% url 'crear_categorias' %}"> Crear categoría</a>
+
+<hr>
+
+<ul>
+{% for producto in productos %}
+    <li>
+        <strong>{{ producto.nombre }}</strong><br>
+        Precio: ${{ producto.precio }}<br>
+        Stock: {{ producto.stock }}<br>
+        Categoría: {{ producto.categoria.nombre }}
+
+        {% if producto.detalles.all %}
+            <ul>
+                {% for d in producto.detalles.all %}
+                    <li>{{ d.clave }}: {{ d.valor }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <a href="{% url 'editar_productos' producto.id %}"> Editar</a>
+
+        <form method="post"
+            action="{% url 'eliminar_productos' producto.id %}"
+            style="display:inline;"
+            onsubmit="return confirmarEliminacion();">
+            {% csrf_token %}
+            <button type="submit"> Eliminar</button>
+        </form>
+    </li>
+    <hr>
+{% empty %}
+    <p>No hay productos.</p>
+{% endfor %}
+</ul>
+<script>
+function confirmarEliminacion() {
+    return confirm("¿Está seguro de eliminar este producto?");
+}
+</script>
+
+</body>
+</html>
